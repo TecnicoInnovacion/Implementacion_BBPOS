@@ -1,28 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     package="com.example.bbposprinter">
 
-    <!-- 🔹 Permisos Bluetooth (compatibilidad con Android <= 11) -->
+    <!-- ✅ Permisos Bluetooth (para Android 11 o inferior) -->
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30"/>
 
-    <!-- 🔹 Permisos almacenamiento e imágenes -->
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
-
-    <!-- 🔹 Permisos Bluetooth Android 12+ -->
+    <!-- ✅ Permisos Bluetooth (para Android 12 o superior) -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"
-        android:usesPermissionFlags="neverForLocation"
-        tools:ignore="BluetoothPermission"/>
+        android:usesPermissionFlags="neverForLocation"/>
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
-        android:usesPermissionFlags="neverForLocation"
-        tools:ignore="BluetoothPermission"/>
+        android:usesPermissionFlags="neverForLocation"/>
     <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE"/>
 
-    <!-- 🔹 Permisos de ubicación SOLO si apuntas a Android <= 11 o tu SDK los exige -->
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" android:maxSdkVersion="30"/>
-    <!-- ⚠️ Quitar FINE_LOCATION para Android 12+, evita conflictos -->
+    <!-- ✅ Permisos de almacenamiento / imágenes -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
 
     <application
         android:allowBackup="true"
@@ -32,8 +25,7 @@
         android:label="BBPOS printer"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.BBPOSPrinter"
-        tools:targetApi="31">
+        android:theme="@style/Theme.BBPOSPrinter">
 
         <activity
             android:name=".MainActivity"
